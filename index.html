@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🤖 VendaBot Pro</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- Animated background -->
+  <div class="bg-grid"></div>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+
+  <div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="bot-identity">
+        <div class="bot-avatar">
+          <span class="avatar-emoji">🤖</span>
+          <span class="status-dot"></span>
+        </div>
+        <div class="bot-info">
+          <h1>VendaBot Pro</h1>
+          <p>IA de Vendas · Online</p>
+        </div>
+      </div>
+
+      <div class="commands-section">
+        <h2>⚡ Comandos</h2>
+        <div class="cmd-list">
+          <button class="cmd-btn" data-cmd="/produtos">🛍️ /produtos</button>
+          <button class="cmd-btn" data-cmd="/precos">💰 /precos</button>
+          <button class="cmd-btn" data-cmd="/promo">🔥 /promo</button>
+          <button class="cmd-btn" data-cmd="/pedido">📦 /pedido</button>
+          <button class="cmd-btn" data-cmd="/entrega">🚚 /entrega</button>
+          <button class="cmd-btn" data-cmd="/suporte">🎧 /suporte</button>
+          <button class="cmd-btn" data-cmd="/pagamento">💳 /pagamento</button>
+          <button class="cmd-btn" data-cmd="/fidelidade">⭐ /fidelidade</button>
+          <button class="cmd-btn" data-cmd="/ajuda">❓ /ajuda</button>
+        </div>
+      </div>
+
+      <div class="stats-panel">
+        <h2>📊 Hoje</h2>
+        <div class="stat"><span class="stat-num counter" data-target="247">0</span><span>Atendimentos</span></div>
+        <div class="stat"><span class="stat-num counter" data-target="89">0</span><span>Vendas</span></div>
+        <div class="stat"><span class="stat-num counter" data-target="98">0</span><span>% Satisfação</span></div>
+      </div>
+    </aside>
+
+    <!-- Chat Area -->
+    <main class="chat-area">
+      <header class="chat-header">
+        <div class="typing-indicator" id="typingIndicator" style="display:none">
+          <span></span><span></span><span></span>
+          <em>VendaBot está digitando...</em>
+        </div>
+        <div class="header-actions">
+          <button class="icon-btn" onclick="clearChat()" title="Limpar chat">🗑️</button>
+          <button class="icon-btn" onclick="toggleSound()" id="soundBtn" title="Som">🔊</button>
+        </div>
+      </header>
+
+      <div class="messages" id="messages">
+        <!-- Messages rendered by JS -->
+      </div>
+
+      <div class="quick-replies" id="quickReplies"></div>
+
+      <div class="input-area">
+        <div class="input-wrap">
+          <input type="text" id="userInput" placeholder="Digite ou use um comando /..." autocomplete="off"/>
+          <button class="send-btn" id="sendBtn">
+            <span>➤</span>
+          </button>
+        </div>
+        <p class="input-hint">Pressione <kbd>Enter</kbd> ou clique em ➤ para enviar</p>
+      </div>
+    </main>
+
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/bot.js"></script>
+</body>
+</html>
